@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **MCP Description 0.9.1 draft.1 schema.** Prepared the immutable
+  [`0.9.1-draft.1` schema](https://mcpdesc.org/schema/mcp-description/0.9.1-draft.1.json)
+  from upstream preparation commit
+  [`e23cd83484bcadcd09a1ae3d33158e7f1e3bafd9`](https://github.com/mcpdesc/mcpdesc-specification/commit/e23cd83484bcadcd09a1ae3d33158e7f1e3bafd9).
+  Documentation, bundles, schema aliases, and validation catalog discovery remain unchanged;
+  the existing validation rule 1.3.0 and result 1.4.0 schemas are retained.
+
 ## [1.5.2] - 2026-11-24
 
 ### Added
