@@ -84,6 +84,17 @@ const VERSIONS = [
     canonicalPath: 'spec/0.9.0',
     tracking: 'https://github.com/mcpdesc/mcpdesc-specification/issues',
   },
+  {
+    version: '0.9.1-rc.1',
+    channel: 'candidate',
+    maturity: 'release-candidate',
+    date: '2026-12-13',
+    normativeSectionCount: 18,
+    canonicalRepo: 'mcpdesc/mcpdesc-specification',
+    canonicalRef: 'v0.9.1-rc.1',
+    canonicalPath: 'spec/draft',
+    tracking: 'https://github.com/mcpdesc/mcpdesc-specification/issues',
+  },
 ];
 
 // ---------------------------------------------------------------------------------------

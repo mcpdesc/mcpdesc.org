@@ -18,9 +18,9 @@ itself. The specification's source of truth is `mcpdesc/mcpdesc-specification` (
   [`mcpdesc/mcpdesc-specification`](https://github.com/mcpdesc/mcpdesc-specification).
   The historical v0.7.0 release source remains archived in the `spec/` folder of
   [`cisco-open/mcptoolkit-contract`](https://github.com/cisco-open/mcptoolkit-contract).
-- **Current channels:** stable `mcpdesc` **0.9.0**; no active release candidate. The previous
-  stable releases are **0.8.0** and **0.7.0**. Drafts 1 to 4 and RC.1 to RC.3 remain in the
-  canonical repository.
+- **Current channels:** stable `mcpdesc` **0.9.0** and active release candidate
+  **0.9.1-rc.1** (snapshot tag `v0.9.1-rc.1`). The previous stable releases are **0.8.0**
+  and **0.7.0**. Earlier drafts and release candidates remain in the canonical repository.
 - **Tool selector:** the stable format selector is now `0.9.0`. Adoption by validators and
   projection tools is a separate downstream coordination step; exact prerelease selectors
   remain available for reproducible pinning.
