@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.6.1] - 2026-12-15
+
+### Added
+
+- **MCP Description 0.9.1 RC.1 validation rules.** Mirrored the 85-rule catalog and linked
+  its requirements to the draft specification, using immutable upstream tag `v0.9.1-rc.1`.
+  Added the machine-readable catalog artifacts for publication.
+
+
 ## [1.6.0] - 2026-12-14
 
 ### Added
@@ -15,11 +24,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   [`0.9.1-rc.1` schema](https://mcpdesc.org/schema/mcp-description/0.9.1-rc.1.json)
   from upstream preparation commit
   [`36c8c0c91c55927bc0dca9dab07858292e4faeb8`](https://github.com/mcpdesc/mcpdesc-specification/commit/36c8c0c91c55927bc0dca9dab07858292e4faeb8).
+  Documentation, bundles, schema aliases, and validation catalog discovery remain unchanged;
+  the existing validation rule 1.3.0 and result 1.4.0 schemas are retained.
 
-- **MCP Description 0.9.1 RC.1 documentation.** Mirrored the specification, appendix,
-  examples, and companion guides from immutable upstream tag `v0.9.1-rc.1`. Registered the
-  snapshot as the active candidate in docs navigation and the machine-readable specification
-  index; 0.9.0 remains stable.
+- **MCP Description 0.9.1 draft.1 schema.** Prepared the immutable
+  [`0.9.1-draft.1` schema](https://mcpdesc.org/schema/mcp-description/0.9.1-draft.1.json)
+  from upstream preparation commit
+  [`e23cd83484bcadcd09a1ae3d33158e7f1e3bafd9`](https://github.com/mcpdesc/mcpdesc-specification/commit/e23cd83484bcadcd09a1ae3d33158e7f1e3bafd9).
+  Documentation, bundles, schema aliases, and validation catalog discovery remain unchanged;
+  the existing validation rule 1.3.0 and result 1.4.0 schemas are retained.
 
 ## [1.5.2] - 2026-11-24
 

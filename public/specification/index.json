@@ -258,7 +258,7 @@
       "date": "2026-12-13",
       "html": "https://mcpdesc.org/docs/specification/0.9.1-rc.1/",
       "full": "https://mcpdesc.org/specification/0.9.1-rc.1/mcpdesc.md",
-      "sha256": "165c95700b9bca0dffac90cced82e8f9beff0d3d8b72d38810c4bbf0ff816400",
+      "sha256": "d50ac3e7964bdc741d3c0aed4ce3bdfc0616411e44f1fc7143b0ac2d6fba62c0",
       "canonical": "https://github.com/mcpdesc/mcpdesc-specification/blob/v0.9.1-rc.1/spec/draft/mcp-description.md",
       "canonicalRaw": "https://raw.githubusercontent.com/mcpdesc/mcpdesc-specification/v0.9.1-rc.1/spec/draft/mcp-description.md",
       "schema": "https://mcpdesc.org/schema/mcp-description/0.9.1-rc.1.json",
