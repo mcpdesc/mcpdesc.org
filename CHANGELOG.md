@@ -7,6 +7,57 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Validation rule changelog preview** — Open Draft → Validation Rules →
+  Changelog preview or visit `/docs/rule-changes-preview/`. Includes origins,
+  New / Retired / Updated tables, rule cards, schema changes, split links
+  and first stable publication. The 18 affected rules already in RC1 link
+  to their draft history. Two successor IDs exist only in the working draft.
+- **Source and scope.** [Issue 132](https://github.com/mcpdesc/mcpdesc-specification/issues/132)
+  and [proposal 0040](https://github.com/mcpdesc/mcpdesc-specification/pull/133).
+  The committed Markdown comes from local specification commit
+  `19f4f798f5e7662cfff47b7312afcada4b5d27a8` on `feature/validation-rule-history`.
+  It compares 0.9.0 with the post-RC1 working draft covering 0037, 0038 and
+  draft initialization. 0039 is excluded. No published catalog or mirrored
+  rule text was changed. Do not treat this preview as the RC1 changelog.
+
+#### Resume development
+
+Run `npm ci` and `npm run dev` with a supported Node version (tested on
+22.24.0). The site builds from the committed preview without a sibling clone.
+To reproduce it with the original commit available in the sibling repository:
+
+```sh
+node scripts/preview-rule-changes.mjs --check
+npm run build
+node scripts/test-rule-changes-preview.mjs
+npm run check
+```
+
+Manually test the two merge events, the retired example ID and both
+successors, a schema table on mobile, dark mode and the stable version
+switch. The preview is excluded from Pagefind and marked noindex.
+
+**Continuation prompt for the site maintainer**
+
+> Continue the rule history preview on `feature/validation-rule-changelog`.
+> Read AGENTS.md and docs/specification-mirror-strategy.md. Before release,
+> replace the local preview source with the same verified immutable tag used
+> by scripts/import-rules.mjs. Read validation/rule-changes/manifest.yaml
+> and validate contributions against rule-changes.schema.json. Keep older
+> tags without history readable. Derive snapshot paths, proposal links,
+> schema differences and version navigation from the actual release.
+> Remove the RC1 preview wiring and review the test counts when 0039 lands.
+> Preserve the static build and existing catalog artifacts. Do not add a
+> public history manifest or JSON export. Review before deployment.
+
+For another local 0.9.1 iteration, run `node scripts/preview-rule-changes.mjs
+<spec-repository> <full-commit-sha>`. Inspect the diff before committing.
+The preview currently assumes removed minimum constraints and the 0037/0038
+PR mapping. Revisit these assumptions for other change types.
+
+
 ## [1.6.1] - 2026-12-15
 
 ### Added

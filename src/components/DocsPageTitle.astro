@@ -1,15 +1,27 @@
 ---
+import { getEntry } from 'astro:content';
 import DefaultPageTitle from '@astrojs/starlight/components/PageTitle.astro';
 
 const entry = Astro.locals.starlightRoute.entry;
+const previewPath = 'docs/rule-changes-preview';
+const isPreview = entry.id === previewPath;
+const ruleId = entry.id.startsWith('docs/rules/0.9.1-rc.1/') ? entry.data.sidebar?.label : undefined;
+const preview = ruleId ? await getEntry('docs', previewPath) : undefined;
+const hasHistory = ruleId && preview?.body?.split('\n').includes('### ' + ruleId);
 const { ruleSurface } = entry.data;
 const hasRuleMarkers = entry.body?.includes('mcpdesc-rule-links') ?? false;
 ---
 
-<div class="page-title-bar">
+<div class="page-title-bar" data-rule-preview={isPreview || undefined}>
   <div class:list={{ 'rule-title': Boolean(ruleSurface) }}><DefaultPageTitle /></div>
   {hasRuleMarkers && <button class="rule-visibility-toggle" type="button" aria-pressed="true" data-rule-visibility-toggle>Hide rules</button>}
 </div>
+
+{hasHistory && ruleId && (
+  <a class="history-link" href={`/${previewPath}/#${ruleId.replaceAll('.', '')}`}>
+    View rule history · 0.9.1 draft preview →
+  </a>
+)}
 
 {hasRuleMarkers && <script>
   document.addEventListener('click', (event) => {
@@ -25,6 +37,8 @@ const hasRuleMarkers = entry.body?.includes('mcpdesc-rule-links') ?? false;
 </script>}
 
 <style>
+  .history-link { display: inline-block; margin-block-start: .75rem; font-size: var(--sl-text-sm); }
+
   .page-title-bar {
     display: flex;
     align-items: flex-start;

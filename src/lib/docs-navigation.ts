@@ -19,6 +19,7 @@ export const latestDocsVersion = manifest.stable;
 export type DocsSidebar = App.Locals['starlightRoute']['sidebar'];
 
 export function versionFromPath(path: string) {
+  if (path.replace(/\/$/, '') === '/docs/rule-changes-preview') return '0.9.1-rc.1';
   if (path.replace(/\/$/, '') === '/docs/guide-relationship-to-mcp-security') return '0.9.0';
   return docsSnapshots.find(({ version }) =>
     path === `/docs/specification/${version}` || path.startsWith(`/docs/specification/${version}/`) ||
@@ -64,6 +65,7 @@ export function buildDocsNavigation(entries: CollectionEntry<'docs'>[], version:
   if (rules.length) {
     const overview = rules.find((entry) => entry.id === rulesPrefix);
     const validationGuide = entries.find((entry) => entry.id === `docs/specification/${version}/guides/understanding-mcp-protocol-versions`);
+    const preview = version === '0.9.1-rc.1' && entries.find(entry => entry.id === 'docs/rule-changes-preview');
     const revisions = rules.find((entry) => entry.id === `${rulesPrefix}/revisions`);
     const owners = ([['mcp', 'MCP'], ['json-schema', 'JSON Schema'], ['mcpdesc', 'mcpdesc']] as const).flatMap(([owner, label]) => {
       const ownerRules = rules.filter((entry) => entry.id.startsWith(`${rulesPrefix}/${owner}/`))
@@ -77,6 +79,7 @@ export function buildDocsNavigation(entries: CollectionEntry<'docs'>[], version:
       type: 'group', label: 'Validation Rules', collapsed: true, badge: undefined,
       entries: [
         ...(overview ? [link(overview)] : []),
+        ...(preview ? [link(preview)] : []),
         ...(validationGuide ? [link(validationGuide)] : []),
         ...(revisions ? [link(revisions)] : []),
         ...owners,
