@@ -39,18 +39,11 @@ Manually test the two merge events, the retired example ID and both
 successors, a schema table on mobile, dark mode and the stable version
 switch. The preview is excluded from Pagefind and marked noindex.
 
-**Continuation prompt for the site maintainer**
-
-> Continue the rule history preview on `feature/validation-rule-changelog`.
-> Read AGENTS.md and docs/specification-mirror-strategy.md. Before release,
-> replace the local preview source with the same verified immutable tag used
-> by scripts/import-rules.mjs. Read validation/rule-changes/manifest.yaml
-> and validate contributions against rule-changes.schema.json. Keep older
-> tags without history readable. Derive snapshot paths, proposal links,
-> schema differences and version navigation from the actual release.
-> Remove the RC1 preview wiring and review the test counts when 0039 lands.
-> Preserve the static build and existing catalog artifacts. Do not add a
-> public history manifest or JSON export. Review before deployment.
+**Tagged imports** — `scripts/import-rules.mjs` now generates a versioned
+changelog and History sections directly from the tagged 0040 manifest.
+See [import instructions](docs/specification-mirror-strategy.md#rule-history).
+The RC1 preview remains separate. Retire preview-only navigation and tests
+when retiring that mirror. No additional public manifest or JSON export.
 
 For another local 0.9.1 iteration, run `node scripts/preview-rule-changes.mjs
 <spec-repository> <full-commit-sha>`. Inspect the diff before committing.

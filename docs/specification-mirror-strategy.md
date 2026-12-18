@@ -315,3 +315,30 @@ Signed off 2026-07-16:
 
 Implementation proceeds section by section, with one provenance notice on each version
 overview as described in §2E.
+
+## Rule history
+
+Use a clean `ref/mcpdesc-specification` checkout at the exact upstream tag.
+Run the usual imports in order, for example for a future candidate:
+
+```sh
+node scripts/import-spec.mjs "$VERSION" --path spec/draft --tag "v$VERSION"
+node scripts/import-rules.mjs "$VERSION" --path spec/draft --tag "v$VERSION"
+```
+
+For stable versions use `spec/<version>`. Register the snapshot and build
+the specification index as usual for the version picker. No separate history
+command is needed. A tag alone does not run the site import or deployment.
+
+With 0040, the rules importer validates the source manifest and contributions
+before replacing pages. It reads the stable baseline from the same Git tree,
+renders `/docs/rules/<version>/changelog/` and adds History to affected rules.
+Older tags without 0040 retain their original rendering. The sidebar links
+the changelog only when generated. Check same-day ordering, replacement links,
+schema tables and the previous version link. Current history covers the
+release pair, with links back to older rule pages.
+
+Run `node --test scripts/rule-history.test.mjs`, `npm run build` and
+`npm run check`. Until RC1 is retired, also run
+`node scripts/test-rule-changes-preview.mjs`. The separate working preview
+uses a fixed local commit and is never used as a fallback for a tagged import.

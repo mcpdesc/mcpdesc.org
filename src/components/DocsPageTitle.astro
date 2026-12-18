@@ -4,7 +4,7 @@ import DefaultPageTitle from '@astrojs/starlight/components/PageTitle.astro';
 
 const entry = Astro.locals.starlightRoute.entry;
 const previewPath = 'docs/rule-changes-preview';
-const isPreview = entry.id === previewPath;
+const isPreview = entry.id === previewPath || entry.id.endsWith('/changelog') && entry.id.startsWith('docs/rules/');
 const ruleId = entry.id.startsWith('docs/rules/0.9.1-rc.1/') ? entry.data.sidebar?.label : undefined;
 const preview = ruleId ? await getEntry('docs', previewPath) : undefined;
 const hasHistory = ruleId && preview?.body?.split('\n').includes('### ' + ruleId);

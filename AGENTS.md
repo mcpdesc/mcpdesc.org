@@ -124,6 +124,9 @@ Avoid unless explicitly approved:
   prerelease records remain at their immutable upstream tags. Keep published schema/catalog
   artifact URLs and update the `/docs/rules` redirect when the stable or candidate catalog
   changes.
+- For tags with rule history, the same rules import generates the changelog
+  and rule histories. Follow [the checks](docs/specification-mirror-strategy.md#rule-history).
+  Keep preview data separate and never copy it into a tagged catalog.
 - From draft.2 onward, the rules overview is imported verbatim from the marked
   `mcpdesc:validation-overview:start/end` excerpt in upstream `validation/README.md`.
   Do not replace it with site-authored prose. The informative `rule-history-0.8.md` is not
