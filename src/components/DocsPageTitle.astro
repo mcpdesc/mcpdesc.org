@@ -2,11 +2,12 @@
 import DefaultPageTitle from '@astrojs/starlight/components/PageTitle.astro';
 
 const entry = Astro.locals.starlightRoute.entry;
+const isPreview = entry.id.endsWith('/changelog') && entry.id.startsWith('docs/rules/');
 const { ruleSurface } = entry.data;
 const hasRuleMarkers = entry.body?.includes('mcpdesc-rule-links') ?? false;
 ---
 
-<div class="page-title-bar">
+<div class="page-title-bar" data-rule-preview={isPreview || undefined}>
   <div class:list={{ 'rule-title': Boolean(ruleSurface) }}><DefaultPageTitle /></div>
   {hasRuleMarkers && <button class="rule-visibility-toggle" type="button" aria-pressed="true" data-rule-visibility-toggle>Hide rules</button>}
 </div>

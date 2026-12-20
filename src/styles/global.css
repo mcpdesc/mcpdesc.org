@@ -34,3 +34,24 @@ html.rules-hidden .mcpdesc-rule-links {
     font-size: var(--sl-text-sm);
   }
 }
+
+/* Rule history uses static Markdown and native fragment navigation. */
+body:has([data-rule-preview]) .sl-markdown-content {
+  & h3 { overflow-wrap: anywhere; }
+  & h3:target, & .sl-heading-wrapper:has(h3:target) { color: var(--sl-color-text-accent); }
+  & blockquote {
+    margin-block: 1.25rem;
+    padding: 1.1rem 1.25rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-inline-start: .25rem solid var(--sl-color-accent);
+    border-radius: .6rem;
+    background: var(--sl-color-gray-7, var(--sl-color-bg-sidebar));
+    color: var(--sl-color-text);
+    overflow-wrap: anywhere;
+  }
+  & blockquote p:first-child { color: var(--sl-color-text-accent); font-size: var(--sl-text-sm); }
+  & blockquote + hr { display: none; }
+  & table { font-size: var(--sl-text-sm); }
+  & table code, & blockquote code { white-space: normal; overflow-wrap: anywhere; }
+  & tbody tr:hover { background: var(--sl-color-gray-6); }
+}

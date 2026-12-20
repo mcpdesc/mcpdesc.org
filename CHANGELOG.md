@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.6.2] - 2026-12-20
+
 ### Added
 
 - **MCP Description 0.9.1 RC.2 schema.** Prepared the immutable
@@ -15,6 +17,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   [`511ab4db9f90670351913ffa7361b9f0779dd311`](https://github.com/mcpdesc/mcpdesc-specification/commit/511ab4db9f90670351913ffa7361b9f0779dd311).
   Documentation, bundles, schema aliases, and validation catalog discovery remain
   unchanged; the existing validation rule 1.3.0 and result 1.4.0 schemas are retained.
+- **MCP Description 0.9.1 RC.2.** Mirrored the specification, companion guides, 87
+  validation rules, and catalog migration notes from immutable tag `v0.9.1-rc.2`.
+  The candidate includes a design-first elicitation guide.
+- **Validation rule changelog.** Generated the versioned changelog and per-rule
+  histories from the tagged upstream history records, replacing the earlier,
+  incomplete working-draft preview.
 
 ### Changed
 

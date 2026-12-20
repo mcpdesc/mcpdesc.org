@@ -19,7 +19,7 @@ itself. The specification's source of truth is `mcpdesc/mcpdesc-specification` (
   The historical v0.7.0 release source remains archived in the `spec/` folder of
   [`cisco-open/mcptoolkit-contract`](https://github.com/cisco-open/mcptoolkit-contract).
 - **Current channels:** stable `mcpdesc` **0.9.0** and active release candidate
-  **0.9.1-rc.1** (snapshot tag `v0.9.1-rc.1`). The previous stable releases are **0.8.0**
+  **0.9.1-rc.2** (snapshot tag `v0.9.1-rc.2`). The previous stable releases are **0.8.0**
   and **0.7.0**. Earlier drafts and release candidates remain in the canonical repository.
 - **Tool selector:** the stable format selector is now `0.9.0`. Adoption by validators and
   projection tools is a separate downstream coordination step; exact prerelease selectors
@@ -211,8 +211,8 @@ When upstream releases a new spec version (e.g. 0.7.1 or 0.8.0):
 4. **Version index:** register the stable or candidate channel in
   `scripts/build-spec-bundle.mjs`.
 5. **Sidebar:** add the mirrored version to the Specification group.
-7. **Editor's notes:** author any new annotations directly in the new frozen version.
-8. **Terminology:** re-confirm arbitration C still holds for any new/changed wording.
+6. **Editor's notes:** author any new annotations directly in the new frozen version.
+7. **Terminology:** re-confirm arbitration C still holds for any new/changed wording.
 8. **AI-retrieval bundles:** run `node scripts/build-spec-bundle.mjs` to
    regenerate `public/specification/**` (single-file bundles + `index.json`) and commit the
    result. See §6.
@@ -273,7 +273,7 @@ site-only `ruleSurface` frontmatter. This is presentation metadata, not a change
 upstream registry schema or rule applicability.
 
 From draft.3 the importer reads rule-format 1.1.0 records, draft.4 uses 1.2.0, and RC.1 to RC.3 use
-1.3.0 (validated against the tag's `rule.schema.json`: `title`, `description`, `details`,
+1.3.0; 0.9.1 RC.1 and RC.2 also use 1.3.0 (validated against the tag's `rule.schema.json`: `title`, `description`, `details`,
 fixture `outcome`, `documentSchema`, and protocol-version applicability). Each rule page uses the record's `title` as its H1 and the rule ID as its
 sidebar label; rules are listed flat by ID under each owner (MCP, JSON Schema, `mcpdesc`).
 Examples are labeled and ordered by fixture `outcome`: passes, warning, error, then
@@ -316,7 +316,35 @@ Signed off 2026-07-16:
 1. **A** — multi-page per section. ✅
 2. **B** — fully versioned URLs (`/docs/specification/<version>/**`), frozen folders. ✅
 3. **C** — verbatim normative text (keep "contract"); house style only on our own pages. ✅
-4. **D** — mirror examples on-site; link guides out. ✅
+4. **D** — mirror examples on-site; link guides out. ✅ *(Later revised: guides are now
+   mirrored under each version's `guides/` directory; see §2D.)*
 
 Implementation proceeds section by section, with one provenance notice on each version
 overview as described in §2E.
+
+## Rule history
+
+Use a clean `ref/mcpdesc-specification` checkout at the exact upstream tag.
+Run the usual imports in order, for example for a future candidate:
+
+```sh
+node scripts/import-spec.mjs "$VERSION" --path spec/draft --tag "v$VERSION"
+node scripts/import-rules.mjs "$VERSION" --path spec/draft --tag "v$VERSION"
+```
+
+For stable versions use `spec/<version>`. Register the snapshot and build
+the specification index as usual for the version picker. No separate history
+command is needed. A tag alone does not run the site import or deployment.
+
+With 0040, the rules importer validates the source manifest and contributions
+before replacing pages. It reads the stable baseline from the same Git tree,
+renders `/docs/rules/<version>/changelog/` and adds History to affected rules.
+Older tags without 0040 retain their original rendering. The sidebar links
+the changelog only when generated. Check same-day ordering, replacement links,
+schema tables and the previous version link. Current history covers the
+release pair, with links back to older rule pages.
+When the tag contains `validation/catalog-changes-<base-version>.md`, the importer
+also mirrors it as the catalog migration notes and links it in the rules sidebar.
+
+Run `node --test scripts/rule-history.test.mjs`, `npm run build` and
+`npm run check`. Never use working preview data as a fallback for a tagged import.

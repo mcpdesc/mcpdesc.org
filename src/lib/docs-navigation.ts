@@ -64,6 +64,8 @@ export function buildDocsNavigation(entries: CollectionEntry<'docs'>[], version:
   if (rules.length) {
     const overview = rules.find((entry) => entry.id === rulesPrefix);
     const validationGuide = entries.find((entry) => entry.id === `docs/specification/${version}/guides/understanding-mcp-protocol-versions`);
+    const changelog = rules.find(entry => entry.id === `${rulesPrefix}/changelog`);
+    const migration = rules.find(entry => entry.id === `${rulesPrefix}/migration`);
     const revisions = rules.find((entry) => entry.id === `${rulesPrefix}/revisions`);
     const owners = ([['mcp', 'MCP'], ['json-schema', 'JSON Schema'], ['mcpdesc', 'mcpdesc']] as const).flatMap(([owner, label]) => {
       const ownerRules = rules.filter((entry) => entry.id.startsWith(`${rulesPrefix}/${owner}/`))
@@ -77,6 +79,8 @@ export function buildDocsNavigation(entries: CollectionEntry<'docs'>[], version:
       type: 'group', label: 'Validation Rules', collapsed: true, badge: undefined,
       entries: [
         ...(overview ? [link(overview)] : []),
+        ...(changelog ? [link(changelog)] : []),
+        ...(migration ? [link(migration)] : []),
         ...(validationGuide ? [link(validationGuide)] : []),
         ...(revisions ? [link(revisions)] : []),
         ...owners,

@@ -109,7 +109,7 @@ Avoid unless explicitly approved:
 - The spec is **mirrored** from its canonical repository into
   `src/content/docs/docs/specification/<version>/**` (fully versioned, immutable folders).
   Full procedure: `docs/specification-mirror-strategy.md`. Current stable: `mcpdesc` 0.9.0;
-  active candidate: 0.9.1-rc.1; previous stable releases: 0.8.0 and 0.7.0. Only the active
+  active candidate: 0.9.1-rc.2; previous stable releases: 0.8.0 and 0.7.0. Only the active
   prerelease snapshot is mirrored; earlier drafts remain in the canonical specification repo.
 - To add or bump a version: run `scripts/import-spec.mjs <version> --tag <release-tag>`
   (mirrors the section and companion pages from an **immutable upstream tag** — defaults
@@ -124,6 +124,9 @@ Avoid unless explicitly approved:
   prerelease records remain at their immutable upstream tags. Keep published schema/catalog
   artifact URLs and update the `/docs/rules` redirect when the stable or candidate catalog
   changes.
+- For tags with rule history, the same rules import generates the changelog
+  and rule histories. Follow [the checks](docs/specification-mirror-strategy.md#rule-history).
+  Keep preview data separate and never copy it into a tagged catalog.
 - From draft.2 onward, the rules overview is imported verbatim from the marked
   `mcpdesc:validation-overview:start/end` excerpt in upstream `validation/README.md`.
   Do not replace it with site-authored prose. The informative `rule-history-0.8.md` is not

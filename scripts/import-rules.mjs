@@ -1,6 +1,7 @@
 // Import and validate a versioned MCP Description validation rule registry.
 // Usage: node scripts/import-rules.mjs <version> [--repo owner/name] [--path spec/draft] [--tag v<version>] [--force]
 
+import { importHistory } from './rule-history.mjs';
 import Ajv2020 from 'ajv/dist/2020.js';
 import YAML from 'yaml';
 import { createHash } from 'node:crypto';
@@ -361,7 +362,7 @@ function fixtureExample(rule, fixture) {
   return `### ${type}\n\n${note}Source: ${sourceLink} · Selected: ${pointer}\n\n${example}\n`;
 }
 
-function renderRule(rule, sourceFile, manifest) {
+function renderRule(rule, sourceFile, manifest, history) {
   if (!rule.title || !rule.description) {
     fail(`${rule.id}: record lacks title/description; this importer supports rule format 1.1.0 and later (draft.3 onward).`);
   }
@@ -418,6 +419,7 @@ function renderRule(rule, sourceFile, manifest) {
     details,
     '',
     applicability.trimEnd(),
+    ...(history ? [history, ''] : []),
     ...(rule.diagnostics?.length ? [
       '## Diagnostics',
       '',
@@ -508,6 +510,9 @@ function rewriteGuideLinks(markdown, sourcePath) {
     const localGuides = new Map([
       [posix.join(SPEC_PATH, 'validation/README.md'), `/docs/rules/${VERSION}/`],
     ]);
+    if (existsSync(join(VALIDATION_DIR, 'rule-changes', 'manifest.yaml'))) {
+      localGuides.set(`${posix.join(SPEC_PATH, 'validation/rule-changes')}/`, `/docs/rules/${VERSION}/changelog/`);
+    }
     const local = localGuides.get(normalized);
     if (local) return `](${local}${fragment})`;
     const guidePrefix = `${SPEC_PATH}/guides/`;
@@ -673,7 +678,30 @@ function renderUnchecked(unchecked) {
 
 function createGeneratedPages(rules, fileById, manifest, unchecked) {
   const pages = new Map();
+  const history = importHistory({ root: REF_DIR, spec: SPEC_PATH, version: VERSION, rules, sourceUrl, ruleUrl });
+  if (history) pages.set(join(VERSION_DOCS_DIR, 'changelog.md'), history.markdown);
   pages.set(join(VERSION_DOCS_DIR, 'index.md'), renderOverview(rules));
+  const migrationPath = posix.join(SPEC_PATH, 'validation', `catalog-changes-${VERSION.split('-')[0]}.md`);
+  if (existsSync(join(REF_DIR, migrationPath))) {
+    const source = readFileSync(join(REF_DIR, migrationPath), 'utf8');
+    const body = source.replace(/^# [^\n]+\n+/, '');
+    pages.set(join(VERSION_DOCS_DIR, 'migration.md'), [
+      '---',
+      'title: Catalog migration notes',
+      `description: Validation catalog migration notes for MCP Description ${VERSION}.`,
+      `slug: docs/rules/${VERSION}/migration`,
+      'sidebar:',
+      '  label: Migration notes',
+      '---',
+      '',
+      rewriteGuideLinks(body, migrationPath).trim(),
+      '',
+      ':::note[Mirrored migration notes]',
+      `These notes mirror [the upstream source](${sourceUrl(migrationPath)}) at tag \`${TAG}\`.`,
+      ':::',
+      '',
+    ].join('\n'));
+  }
   if (unchecked) pages.set(join(VERSION_DOCS_DIR, 'unchecked.md'), renderUnchecked(unchecked));
 
   for (const [owner] of Object.entries(RULE_OWNERS)) {
@@ -681,7 +709,7 @@ function createGeneratedPages(rules, fileById, manifest, unchecked) {
     const ownerDirectory = join(VERSION_DOCS_DIR, owner);
     for (const rule of ownerRules) {
       const file = fileById.get(rule.id);
-      pages.set(join(ownerDirectory, `${ruleSlug(rule)}.md`), renderRule(rule, file, manifest));
+      pages.set(join(ownerDirectory, `${ruleSlug(rule)}.md`), renderRule(rule, file, manifest, history?.histories.get(rule.id)));
     }
   }
   return pages;
@@ -700,6 +728,8 @@ function writePages(pages) {
 
 try {
   verifyTag();
+  const dirty = execFileSync('git', ['-C', REF_DIR, 'status', '--porcelain', '--untracked-files=all', '--', SPEC_PATH, 'schemas', 'spec'], { encoding: 'utf8' });
+  if (dirty.trim()) fail('Import requires a clean tagged specification and schema tree.');
   const manifestPath = join(VALIDATION_DIR, 'mcp-schemas', 'manifest.json');
   const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
   if (!manifest.commit || manifest.modified !== false) {
