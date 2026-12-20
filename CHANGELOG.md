@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **MCP Description 0.9.1 RC.2 schema.** Prepared the immutable
+  [`0.9.1-rc.2` schema](https://mcpdesc.org/schema/mcp-description/0.9.1-rc.2.json)
+  byte-for-byte from approved upstream preparation commit
+  [`511ab4db9f90670351913ffa7361b9f0779dd311`](https://github.com/mcpdesc/mcpdesc-specification/commit/511ab4db9f90670351913ffa7361b9f0779dd311).
+  Documentation, bundles, schema aliases, and validation catalog discovery remain
+  unchanged; the existing validation rule 1.3.0 and result 1.4.0 schemas are retained.
+
+### Changed
+
+- **Schema publication handoff.** Clarified publication of manually copied schemas
+  from approved upstream preparation commits before tagging, without requiring a
+  merged or non-draft PR. Distinguished snapshot approval from site deployment
+  permission and corrected the stable live check to `stable-publication`.
+
 ## [1.6.1] - 2026-12-15
 
 ### Added

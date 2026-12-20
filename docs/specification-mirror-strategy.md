@@ -199,7 +199,12 @@ When upstream releases a new spec version (e.g. 0.7.1 or 0.8.0):
   [schema publication skill](../.github/skills/publish-mcpdesc-schema/SKILL.md) covers
   source verification, headers, deployment, and live publication gates. Schema hosting
   may precede the upstream tag from an approved preparation commit; docs and catalogs
-  still require the final immutable tag.
+  still require the final immutable tag. A maintainer may hand off publication by
+  copying the schema into `public/schema/mcp-description/<version>.json` and asking
+  for deployment. Verify that file against the approved source without rewriting it,
+  then add headers, build and deploy the site, and verify the canonical URL before
+  upstream tagging. A draft or unmerged preparation PR is not, by itself, a
+  schema-hosting blocker.
 3. **Landing:** author the version landing page. The importer generates examples and
   migration guidance when those sources exist; the site links to, rather than copies, the
   upstream changelog.

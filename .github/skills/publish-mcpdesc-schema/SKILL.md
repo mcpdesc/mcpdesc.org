@@ -1,7 +1,7 @@
 ---
 name: publish-mcpdesc-schema
-description: 'Publish an MCP Description schema update on mcpdesc.org when a new mcpdesc-specification release, release candidate, or draft is ready. Use for schema publication before tagging, companion validation-rule/result schema updates, immutable artifact hosting, and live publication-gate verification. Does not import specification documentation or publish validation catalogs.'
-argument-hint: '<snapshot version> [approved upstream commit or tag]'
+description: 'Publish an MCP Description schema on mcpdesc.org, including a schema manually copied into public/schema by a maintainer. Take over source verification, Astro validation, deployment, and live publication checks before upstream tagging. Also handles companion schemas; does not import specification documentation or publish validation catalogs.'
+argument-hint: '<snapshot version> [copied schema path] [approved upstream commit or tag]'
 ---
 
 # Publish MCP Description schemas
@@ -9,6 +9,27 @@ argument-hint: '<snapshot version> [approved upstream commit or tag]'
 Publish exact upstream schema bytes as static artifacts on mcpdesc.org. This is
 the schema-hosting gate, not a specification release, documentation import, or
 catalog publication.
+
+## Maintainer handoff: a manually copied schema
+
+The maintainer may copy the new schema into
+`public/schema/mcp-description/<snapshot>.json` when ready, then ask this skill
+to put it live. Treat that explicit publication request as approval of the
+supplied schema snapshot, not as a request to wait for the upstream release.
+Verify its exact upstream source commit and bytes before deployment. If the
+source or approval is ambiguous, ask for the approved SHA rather than refusing
+because a tag is absent or a preparation PR is draft or unmerged.
+
+Preserve the copied file byte-for-byte. Take over the missing headers, changelog,
+Astro checks and build, agreed Git deployment workflow, and canonical live URL
+verification. A file in `public/schema` is served by the static Astro build;
+no page, API route, docs selector change, or specification import is required.
+Snapshot approval does not grant permission to push directly to `main`; confirm
+the site's commit/push/deployment workflow separately.
+
+The order is: approved preparation commit -> schema deployment on mcpdesc.org ->
+live publication checks -> annotated upstream tag -> documentation and final
+catalog publication. This skill owns only schema deployment and its checks.
 
 ## 1. Establish the approved source
 
@@ -20,7 +41,7 @@ catalog publication.
   do not assume approval from an earlier publication.
 - The canonical upstream repository is `mcpdesc/mcpdesc-specification`, normally
   available in the gitignored `ref/mcpdesc-specification` checkout.
-- Use `gh` to inspect the preparation/release PR, its merge commit and CI, tags,
+- Use `gh` to inspect the preparation/release PR, its exact head or merge commit and CI, tags,
   `specification-status.json`, `schemas/draft.json` when present, and the format
   and validation format changelogs. Distinguish prepared, tagged, and published.
 - Pin a clean local upstream checkout to the exact approved commit or tag.
@@ -36,8 +57,11 @@ catalog publication.
 
 An approved preparation commit can be used before tagging: upstream release
 checks require its schema URL to be live before the tag is created. Final docs
-and catalogs still require the immutable release tag. Do not create upstream
-tags, change release metadata, or publish packages as part of this skill.
+and catalogs still require the immutable release tag. Neither an existing tag
+nor a merged or non-draft preparation PR is a schema-hosting prerequisite.
+Pending review decisions must be resolved by the maintainer's explicit snapshot
+approval; CI success alone is not approval. Do not create upstream tags, change
+release metadata, or publish packages as part of this skill.
 
 ## 2. Stage only new schemas
 
@@ -64,8 +88,12 @@ node scripts/publish-schema.mjs <result-format> <upstream-result-schema> --kind 
 
 Run only the commands for new files. The publisher validates dialect, identity,
 and MCP Description conformance version, preserves exact source bytes, and
-refuses to overwrite. An already-published MCP Description schema must also
-match the approved source byte-for-byte; verify it rather than rewriting it.
+refuses to overwrite. If the maintainer already copied the destination file,
+do not delete it or run the publisher against that existing destination. Apply
+the same dialect, `$id`, and `properties.mcpdesc.const` checks and compare it
+byte-for-byte with the approved source. Distinguish this supplied, unpublished
+file from an already-published immutable artifact. Both must match the approved
+source; never overwrite an already-published schema identity.
 
 Add an explicit `public/_headers` entry for every new versioned schema:
 
@@ -112,8 +140,10 @@ npm run release:check -- rc-publication
 npm run rules:check-publication -- <snapshot> <prepared-bundle> --schema-only
 ```
 
-Use `draft-publication` for a draft. The upstream `stable <version>` check also
-verifies stable schema hosting; do not switch the website's stable channel here.
+Use `draft-publication` for a draft and `stable-publication <version>` for a
+stable release. The `stable <version>` check validates local release metadata
+only; it does not verify live schema hosting. Do not switch the website's stable
+channel here.
 
 Require direct HTTP 200, no redirects or HTML fallback, exact source bytes and
 `$id`/dialect, JSON-compatible content type, open CORS, one-year immutable
