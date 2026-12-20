@@ -206,8 +206,8 @@ When upstream releases a new spec version (e.g. 0.7.1 or 0.8.0):
 4. **Version index:** register the stable or candidate channel in
   `scripts/build-spec-bundle.mjs`.
 5. **Sidebar:** add the mirrored version to the Specification group.
-7. **Editor's notes:** author any new annotations directly in the new frozen version.
-8. **Terminology:** re-confirm arbitration C still holds for any new/changed wording.
+6. **Editor's notes:** author any new annotations directly in the new frozen version.
+7. **Terminology:** re-confirm arbitration C still holds for any new/changed wording.
 8. **AI-retrieval bundles:** run `node scripts/build-spec-bundle.mjs` to
    regenerate `public/specification/**` (single-file bundles + `index.json`) and commit the
    result. See §6.
@@ -311,7 +311,8 @@ Signed off 2026-07-16:
 1. **A** — multi-page per section. ✅
 2. **B** — fully versioned URLs (`/docs/specification/<version>/**`), frozen folders. ✅
 3. **C** — verbatim normative text (keep "contract"); house style only on our own pages. ✅
-4. **D** — mirror examples on-site; link guides out. ✅
+4. **D** — mirror examples on-site; link guides out. ✅ *(Later revised: guides are now
+   mirrored under each version's `guides/` directory; see §2D.)*
 
 Implementation proceeds section by section, with one provenance notice on each version
 overview as described in §2E.
