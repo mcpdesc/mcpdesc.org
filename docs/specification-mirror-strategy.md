@@ -19,7 +19,7 @@ itself. The specification's source of truth is `mcpdesc/mcpdesc-specification` (
   The historical v0.7.0 release source remains archived in the `spec/` folder of
   [`cisco-open/mcptoolkit-contract`](https://github.com/cisco-open/mcptoolkit-contract).
 - **Current channels:** stable `mcpdesc` **0.9.0** and active release candidate
-  **0.9.1-rc.1** (snapshot tag `v0.9.1-rc.1`). The previous stable releases are **0.8.0**
+  **0.9.1-rc.2** (snapshot tag `v0.9.1-rc.2`). The previous stable releases are **0.8.0**
   and **0.7.0**. Earlier drafts and release candidates remain in the canonical repository.
 - **Tool selector:** the stable format selector is now `0.9.0`. Adoption by validators and
   projection tools is a separate downstream coordination step; exact prerelease selectors
@@ -268,7 +268,7 @@ site-only `ruleSurface` frontmatter. This is presentation metadata, not a change
 upstream registry schema or rule applicability.
 
 From draft.3 the importer reads rule-format 1.1.0 records, draft.4 uses 1.2.0, and RC.1 to RC.3 use
-1.3.0 (validated against the tag's `rule.schema.json`: `title`, `description`, `details`,
+1.3.0; 0.9.1 RC.1 and RC.2 also use 1.3.0 (validated against the tag's `rule.schema.json`: `title`, `description`, `details`,
 fixture `outcome`, `documentSchema`, and protocol-version applicability). Each rule page uses the record's `title` as its H1 and the rule ID as its
 sidebar label; rules are listed flat by ID under each owner (MCP, JSON Schema, `mcpdesc`).
 Examples are labeled and ordered by fixture `outcome`: passes, warning, error, then
@@ -338,8 +338,8 @@ Older tags without 0040 retain their original rendering. The sidebar links
 the changelog only when generated. Check same-day ordering, replacement links,
 schema tables and the previous version link. Current history covers the
 release pair, with links back to older rule pages.
+When the tag contains `validation/catalog-changes-<base-version>.md`, the importer
+also mirrors it as the catalog migration notes and links it in the rules sidebar.
 
 Run `node --test scripts/rule-history.test.mjs`, `npm run build` and
-`npm run check`. Until RC1 is retired, also run
-`node scripts/test-rule-changes-preview.mjs`. The separate working preview
-uses a fixed local commit and is never used as a fallback for a tagged import.
+`npm run check`. Never use working preview data as a fallback for a tagged import.

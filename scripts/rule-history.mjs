@@ -127,7 +127,8 @@ sidebar:
 
 **${ids.length} rules** · **${events.length} events** · [Source manifest](${manifestUrl})
 
-Compared with [${base}](/docs/rules/${base}/).`,
+Compared with [${base}](/docs/rules/${base}/). Origin entries describe changes when introduced;
+later entries may supersede earlier ones. Consult the current rule for its present behavior.`,
     '',
     `## Origins
 
@@ -240,6 +241,9 @@ Compared with [${base}](/docs/rules/${base}/).`,
         '## History',
         '',
         '### ' + version,
+        ...(events.filter((e) => e.rule === id).length > 1
+          ? ['', 'Later changes may supersede earlier entries.']
+          : []),
         ...lines
           .slice(start)
           .map((line) => line.replaceAll('](#', '](' + url + '#').replace(/^#### /, '### ')),

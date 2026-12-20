@@ -510,6 +510,9 @@ function rewriteGuideLinks(markdown, sourcePath) {
     const localGuides = new Map([
       [posix.join(SPEC_PATH, 'validation/README.md'), `/docs/rules/${VERSION}/`],
     ]);
+    if (existsSync(join(VALIDATION_DIR, 'rule-changes', 'manifest.yaml'))) {
+      localGuides.set(`${posix.join(SPEC_PATH, 'validation/rule-changes')}/`, `/docs/rules/${VERSION}/changelog/`);
+    }
     const local = localGuides.get(normalized);
     if (local) return `](${local}${fragment})`;
     const guidePrefix = `${SPEC_PATH}/guides/`;
@@ -678,6 +681,27 @@ function createGeneratedPages(rules, fileById, manifest, unchecked) {
   const history = importHistory({ root: REF_DIR, spec: SPEC_PATH, version: VERSION, rules, sourceUrl, ruleUrl });
   if (history) pages.set(join(VERSION_DOCS_DIR, 'changelog.md'), history.markdown);
   pages.set(join(VERSION_DOCS_DIR, 'index.md'), renderOverview(rules));
+  const migrationPath = posix.join(SPEC_PATH, 'validation', `catalog-changes-${VERSION.split('-')[0]}.md`);
+  if (existsSync(join(REF_DIR, migrationPath))) {
+    const source = readFileSync(join(REF_DIR, migrationPath), 'utf8');
+    const body = source.replace(/^# [^\n]+\n+/, '');
+    pages.set(join(VERSION_DOCS_DIR, 'migration.md'), [
+      '---',
+      'title: Catalog migration notes',
+      `description: Validation catalog migration notes for MCP Description ${VERSION}.`,
+      `slug: docs/rules/${VERSION}/migration`,
+      'sidebar:',
+      '  label: Migration notes',
+      '---',
+      '',
+      rewriteGuideLinks(body, migrationPath).trim(),
+      '',
+      ':::note[Mirrored migration notes]',
+      `These notes mirror [the upstream source](${sourceUrl(migrationPath)}) at tag \`${TAG}\`.`,
+      ':::',
+      '',
+    ].join('\n'));
+  }
   if (unchecked) pages.set(join(VERSION_DOCS_DIR, 'unchecked.md'), renderUnchecked(unchecked));
 
   for (const [owner] of Object.entries(RULE_OWNERS)) {

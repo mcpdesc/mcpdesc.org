@@ -32,6 +32,8 @@ test('one rule with two origins keeps both changes and links to the tagged versi
   });
   assert.match(markdown, /Updated \(1\)/);
   assert.match(markdown, /1 rules.*2 events/);
+  assert.match(markdown, /later entries may supersede earlier ones/);
+  assert.match(histories.get(rule.id), /Later changes may supersede earlier entries/);
   assert.match(histories.get(rule.id), /Change 0037.*Change 0038/s);
   assert.ok(histories.get(rule.id).includes('/docs/rules/0.9.1-rc.2/changelog/#mcpdescviewmerge'));
 });

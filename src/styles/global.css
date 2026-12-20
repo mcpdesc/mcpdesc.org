@@ -35,7 +35,7 @@ html.rules-hidden .mcpdesc-rule-links {
   }
 }
 
-/* Rule-history preview uses static Markdown and native fragment navigation. */
+/* Rule history uses static Markdown and native fragment navigation. */
 body:has([data-rule-preview]) .sl-markdown-content {
   & h3 { overflow-wrap: anywhere; }
   & h3:target, & .sl-heading-wrapper:has(h3:target) { color: var(--sl-color-text-accent); }
