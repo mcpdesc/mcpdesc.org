@@ -6,6 +6,7 @@ export const docsSnapshots = [...manifest.versions].sort((left, right) => {
   return rank(left.channel) - rank(right.channel) || right.version.localeCompare(left.version, 'en', { numeric: true });
 }).map((version) => ({
   version: version.version,
+  slug: version.channel === 'candidate' ? 'draft' : version.version,
   label: version.channel === 'candidate'
     ? 'Draft'
     : version.maturity === 'draft' ? `${version.version} (Archived)`
@@ -18,20 +19,47 @@ export const docsVersions = docsSnapshots.filter(({ version }) => {
 export const latestDocsVersion = manifest.stable;
 export type DocsSidebar = App.Locals['starlightRoute']['sidebar'];
 
+const escapeRegExp = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+export function docsVersionSlug(version: string) {
+  return docsSnapshots.find((snapshot) => snapshot.version === version)?.slug ?? version;
+}
+
+export function docsVersionFromSlug(slug: string) {
+  return docsSnapshots.find((snapshot) => snapshot.slug === slug || snapshot.version === slug)?.version;
+}
+
 export function versionFromPath(path: string) {
   if (path.replace(/\/$/, '') === '/docs/guide-relationship-to-mcp-security') return '0.9.0';
-  return docsSnapshots.find(({ version }) =>
-    path === `/docs/specification/${version}` || path.startsWith(`/docs/specification/${version}/`) ||
-    path === `/docs/rules/${version}` || path.startsWith(`/docs/rules/${version}/`),
+  return docsSnapshots.find(({ version, slug }) =>
+    [version, slug].some((segment) =>
+      path === `/docs/specification/${segment}` || path.startsWith(`/docs/specification/${segment}/`) ||
+      path === `/docs/rules/${segment}` || path.startsWith(`/docs/rules/${segment}/`),
+    ),
   )?.version;
 }
 
+export function docsPathForVersion(path: string, version: string) {
+  const match = path.match(/^\/docs\/(specification|rules)\/([^/]+)(\/.*)?$/);
+  if (!match || !docsVersionFromSlug(match[2])) return;
+  return `/docs/${match[1]}/${docsVersionSlug(version)}${match[3] ?? ''}`;
+}
+
+export function docsSourcePath(path: string, version: string) {
+  const slug = docsVersionSlug(version);
+  return path.replace(new RegExp(`(/docs/(?:specification|rules)/)${escapeRegExp(slug)}(?=/|$)`), `$1${version}`);
+}
+
 export function buildDocsNavigation(entries: CollectionEntry<'docs'>[], version: string, pathname: string): DocsSidebar {
+  const publicId = (id: string) => id.replace(
+    new RegExp(`^(docs/(?:specification|rules)/)${escapeRegExp(version)}(?=/|$)`),
+    `$1${docsVersionSlug(version)}`,
+  );
   const link = (entry: CollectionEntry<'docs'>): DocsSidebar[number] => ({
     type: 'link',
     label: entry.data.sidebar?.label ?? entry.data.title,
-    href: `/${entry.id}/`,
-    isCurrent: pathname.replace(/\/$/, '') === `/${entry.id}`,
+    href: `/${publicId(entry.id)}/`,
+    isCurrent: [publicId(entry.id), entry.id].some((id) => pathname.replace(/\/$/, '') === `/${id}`),
     badge: undefined,
     attrs: {},
   });

@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.6.3] - 2026-12-24
+
+Updated documentations links for drafts
+- url mentionned current selector such as .../0.9.1-rc.2/..., and now uses /drafts/
+
 ## [1.6.2] - 2026-12-20
 
 ### Added

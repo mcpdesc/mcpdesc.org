@@ -21,6 +21,11 @@ itself. The specification's source of truth is `mcpdesc/mcpdesc-specification` (
 - **Current channels:** stable `mcpdesc` **0.9.0** and active release candidate
   **0.9.1-rc.2** (snapshot tag `v0.9.1-rc.2`). The previous stable releases are **0.8.0**
   and **0.7.0**. Earlier drafts and release candidates remain in the canonical repository.
+- **Documentation URLs:** the version selector uses the active candidate's stable `draft`
+  URL (for example, `/docs/specification/draft/` and `/docs/rules/draft/`) while source
+  content remains under its immutable release-candidate directory. Once a candidate is
+  released, its published version number becomes the URL and selector value; `draft` is
+  reserved for the next active candidate.
 - **Tool selector:** the stable format selector is now `0.9.0`. Adoption by validators and
   projection tools is a separate downstream coordination step; exact prerelease selectors
   remain available for reproducible pinning.

@@ -16,22 +16,25 @@ const shared = !versionFromPath(Astro.url.pathname);
 ))}
 
 <script>
-  import { docsSnapshots, latestDocsVersion, versionFromPath } from '../lib/docs-navigation';
+  import { docsSnapshots, docsVersionFromSlug, docsVersionSlug, latestDocsVersion, versionFromPath } from '../lib/docs-navigation';
 
   const picker = document.querySelector<HTMLSelectElement>('#docs-version');
   if (picker) {
     const url = new URL(location.href);
     const fromPath = versionFromPath(url.pathname);
     const requested = url.searchParams.get('version');
-    const snapshot = docsSnapshots.find(({ version }) => version === requested);
-    const selected = fromPath ?? snapshot?.version ?? latestDocsVersion;
-    if (snapshot && !Array.from(picker.options).some((option) => option.value === selected)) {
-      picker.add(new Option(snapshot.label, snapshot.version));
+    const snapshot = docsSnapshots.find(({ slug, version }) => slug === requested || version === requested);
+    const selected = fromPath
+      ? docsVersionSlug(fromPath)
+      : snapshot?.slug ?? docsVersionSlug(latestDocsVersion);
+    if (snapshot && !Array.from(picker.options).some((option) => option.value === snapshot.slug)) {
+      picker.add(new Option(snapshot.label, snapshot.slug));
     }
-    picker.value = selected ?? latestDocsVersion;
+    picker.value = selected;
+    const selectedVersion = docsVersionFromSlug(selected) ?? latestDocsVersion;
     const shared = picker.dataset.shared === 'true';
     if (shared) {
-      const template = document.querySelector<HTMLTemplateElement>(`template[data-version-template="${picker.value}"]`);
+      const template = document.querySelector<HTMLTemplateElement>(`template[data-version-template="${selectedVersion}"]`);
       const sidebar = document.querySelector('[data-version-sidebar]');
       if (template && sidebar) sidebar.replaceChildren(template.content.cloneNode(true));
       const navigations: Record<string, { href: string; label: string; isCurrent: boolean }[]> = JSON.parse(picker.dataset.navigation ?? '{}');
@@ -50,15 +53,16 @@ const shared = !versionFromPath(Astro.url.pathname);
     document.querySelectorAll<HTMLAnchorElement>('[data-version-sidebar] a, .pagination-links a').forEach((link) => {
         const target = new URL(link.href);
         if (target.origin === location.origin && target.pathname.startsWith('/docs/') && !versionFromPath(target.pathname)) {
-          if (picker.value !== latestDocsVersion) target.searchParams.set('version', picker.value);
+            if (selectedVersion !== latestDocsVersion) target.searchParams.set('version', picker.value);
           link.href = target.href;
         }
     });
     picker.addEventListener('change', async () => {
+      const version = docsVersionFromSlug(picker.value) ?? latestDocsVersion;
       const destinations: Record<string, string> = JSON.parse(picker.dataset.destinations ?? '{}');
       if (shared) {
         url.searchParams.delete('version');
-        if (picker.value !== latestDocsVersion) url.searchParams.set('version', picker.value);
+        if (version !== latestDocsVersion) url.searchParams.set('version', picker.value);
         location.assign(url.href);
       } else {
         const target = new URL(destinations[picker.value], location.origin);
