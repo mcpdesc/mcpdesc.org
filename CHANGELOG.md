@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.6.4] - 2026-12-25
+
+### Added
+
+- **MCP Description 0.9.1 schema.** Prepared the maintainer-supplied
+  [`0.9.1` schema](https://mcpdesc.org/schema/mcp-description/0.9.1.json)
+  for hosting with immutable caching. Specification documentation, bundles,
+  schema aliases, and validation catalog discovery remain unchanged.
+
+### Changed
+
+- **Site workflows.** Separated schema publication from specification release
+  refreshes and clarified that ordinary maintenance does not import releases.
+
 ## [1.6.3] - 2026-12-24
 
 Updated documentations links for drafts

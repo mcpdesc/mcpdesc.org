@@ -106,12 +106,23 @@ Avoid unless explicitly approved:
 
 ## Specification versions
 
+- **Choose the requested workflow:** publishing a schema already copied into
+  `public/schema/mcp-description/` is schema hosting only; a specification
+  release refresh imports versioned docs and regenerates bundles; ordinary site
+  maintenance updates the existing site without importing a release, publishing
+  schemas, or rebuilding release bundles unless explicitly asked. Do not infer a
+  specification refresh from a schema-publication request. Use
+  `.github/skills/publish-mcpdesc-schema/SKILL.md` for schema publication and
+  `.github/skills/refresh-specification-release/SKILL.md` for a release refresh.
+  The canonical schema URL is
+  `/schema/mcp-description/<version>.json`.
 - The spec is **mirrored** from its canonical repository into
   `src/content/docs/docs/specification/<version>/**` (fully versioned, immutable folders).
   Full procedure: `docs/specification-mirror-strategy.md`. Current stable: `mcpdesc` 0.9.0;
   active candidate: 0.9.1-rc.2; previous stable releases: 0.8.0 and 0.7.0. Only the active
   prerelease snapshot is mirrored; earlier drafts remain in the canonical specification repo.
-- To add or bump a version: run `scripts/import-spec.mjs <version> --tag <release-tag>`
+- When explicitly refreshing the site for a specification version, run
+  `scripts/import-spec.mjs <version> --tag <release-tag>`
   (mirrors the section and companion pages from an **immutable upstream tag** — defaults
   target `mcpdesc/mcpdesc-specification`, `spec/draft`, and `v<version>`), then run
   `scripts/build-spec-bundle.mjs` (regenerates the single-file bundles + `index.json` under
