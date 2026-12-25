@@ -18,8 +18,8 @@ itself. The specification's source of truth is `mcpdesc/mcpdesc-specification` (
   [`mcpdesc/mcpdesc-specification`](https://github.com/mcpdesc/mcpdesc-specification).
   The historical v0.7.0 release source remains archived in the `spec/` folder of
   [`cisco-open/mcptoolkit-contract`](https://github.com/cisco-open/mcptoolkit-contract).
-- **Current channels:** stable `mcpdesc` **0.9.0** and active release candidate
-  **0.9.1-rc.2** (snapshot tag `v0.9.1-rc.2`). The previous stable releases are **0.8.0**
+- **Current channels:** stable `mcpdesc` **0.9.1** (release tag `v0.9.1`) with no active
+  release candidate. The previous stable releases are **0.9.0**, **0.8.0**,
   and **0.7.0**. Earlier drafts and release candidates remain in the canonical repository.
 - **Documentation URLs:** the version selector uses the active candidate's stable `draft`
   URL (for example, `/docs/specification/draft/` and `/docs/rules/draft/`) while source

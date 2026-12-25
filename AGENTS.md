@@ -118,9 +118,9 @@ Avoid unless explicitly approved:
   `/schema/mcp-description/<version>.json`.
 - The spec is **mirrored** from its canonical repository into
   `src/content/docs/docs/specification/<version>/**` (fully versioned, immutable folders).
-  Full procedure: `docs/specification-mirror-strategy.md`. Current stable: `mcpdesc` 0.9.0;
-  active candidate: 0.9.1-rc.2; previous stable releases: 0.8.0 and 0.7.0. Only the active
-  prerelease snapshot is mirrored; earlier drafts remain in the canonical specification repo.
+  Full procedure: `docs/specification-mirror-strategy.md`. Current stable: `mcpdesc` 0.9.1;
+  no active candidate. Previous stable releases: 0.9.0, 0.8.0, and 0.7.0. Earlier candidate
+  snapshots remain in the canonical specification repository or via immutable upstream redirects.
 - When explicitly refreshing the site for a specification version, run
   `scripts/import-spec.mjs <version> --tag <release-tag>`
   (mirrors the section and companion pages from an **immutable upstream tag** — defaults
@@ -144,7 +144,7 @@ Avoid unless explicitly approved:
   mirrored; links to it point at the source tag.
   a rules page omits the protocol-version applicability section when a `mcpdesc` rule records none or applies uniformly.
 - Schema aliases are temporary redirects in `public/_redirects`: `latest.json` targets the
-  stable schema and `draft.json`, when present, targets the active candidate schema. Keep
+  stable schema; omit `draft.json` while no active candidate exists. Keep
   their explicit short-lived cache rules in `public/_headers`; versioned schemas remain immutable.
 - The editorial source of truth for stable and candidate channels is the **`VERSIONS`
   registry** in `scripts/build-spec-bundle.mjs`. Public `latest` and `next` fields remain

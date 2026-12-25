@@ -22,8 +22,8 @@ linked versioned source, that source wins.
 
 | Version | Status | |
 |---|---|---|
-| [**0.9.1-rc.2**](/docs/specification/draft/) | Draft (release candidate) | Active draft |
-| [**0.9.0**](/docs/specification/0.9.0/) | Stable | **Latest stable** |
+| [**0.9.1**](/docs/specification/0.9.1/) | Stable | **Latest stable** |
+| [**0.9.0**](/docs/specification/0.9.0/) | Stable | Previous |
 | [**0.8.0**](/docs/specification/0.8.0/) | Stable | Previous |
 | [**0.7.0**](/docs/specification/0.7.0/) | Stable | Previous |
 

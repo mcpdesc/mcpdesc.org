@@ -139,9 +139,6 @@
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=300
 
-/schema/mcp-description/draft.json
-  Cache-Control: public, max-age=300
-
 # Markdown twins (Option A): a .md counterpart of every page, for AI agents.
 # Serve them with the Markdown content type and allow cross-origin reads.
 /*.md
@@ -190,6 +187,11 @@
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
+/specification/0.9.1/*
+  Content-Type: text/markdown; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
 # Validation rule catalogs: each snapshot's manifest and rules.json are immutable. The
 # discovery index is mutable and must stay discoverable within five minutes.
 # no-transform stops Cloudflare compression, which would weaken the ETag publication requires.
@@ -224,6 +226,11 @@
   Cache-Control: public, max-age=31536000, immutable, no-transform
 
 /validation/catalogs/0.9.1-rc.2/*
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=31536000, immutable, no-transform
+
+/validation/catalogs/0.9.1/*
   Content-Type: application/json; charset=utf-8
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=31536000, immutable, no-transform

@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-25
+
+### Added
+
+- **MCP Description 0.9.1 specification release.** Mirrored the stable specification,
+  companion guides, 87 validation rules, and rule histories from immutable tag `v0.9.1`.
+  Added the versioned 0.9.1 validation catalog and promoted 0.9.1 across specification
+  documentation, bundles, schema aliases, and catalog discovery.
+
+### Changed
+
+- **Retired 0.9.1 RC.2 sources.** Removed the 0.9.1-rc.2 documentation and rules mirrors
+  from `src/`; the candidate URLs remain redirects to immutable upstream tag `v0.9.1-rc.2`.
+
 ## [1.6.4] - 2026-12-25
 
 ### Added

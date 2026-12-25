@@ -24,7 +24,7 @@ test('one rule with two origins keeps both changes and links to the tagged versi
   const { markdown, histories } = renderHistory({
     origins,
     base: '0.9.0',
-    version: '0.9.1-rc.2',
+    version: '0.9.1',
     old: current,
     current,
     ruleUrl: () => '/rule',
@@ -35,7 +35,7 @@ test('one rule with two origins keeps both changes and links to the tagged versi
   assert.match(markdown, /later entries may supersede earlier ones/);
   assert.match(histories.get(rule.id), /Later changes may supersede earlier entries/);
   assert.match(histories.get(rule.id), /Change 0037.*Change 0038/s);
-  assert.ok(histories.get(rule.id).includes('/docs/rules/0.9.1-rc.2/changelog/#mcpdescviewmerge'));
+  assert.ok(histories.get(rule.id).includes('/docs/rules/0.9.1/changelog/#mcpdescviewmerge'));
 });
 
 test('a schema without a contribution directory is a broken import', (t) => {

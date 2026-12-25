@@ -1,11 +1,11 @@
 {
   "$comment": "Machine-readable index of MCP Description specification versions. Fetch this first to discover the stable and candidate versions. Each version exposes a single-file `full` Markdown for one-request retrieval.",
   "site": "https://mcpdesc.org",
-  "stable": "0.9.0",
-  "candidate": "0.9.1-rc.2",
-  "latest": "0.9.0",
+  "stable": "0.9.1",
+  "candidate": null,
+  "latest": "0.9.1",
   "latestFull": "https://mcpdesc.org/specification/latest/mcpdesc.md",
-  "next": "0.9.1-rc.2",
+  "next": null,
   "versions": [
     {
       "version": "0.7.0",
@@ -166,7 +166,7 @@
     },
     {
       "version": "0.9.0",
-      "channel": "stable",
+      "channel": "previous",
       "maturity": "stable",
       "date": "2026-11-16",
       "html": "https://mcpdesc.org/docs/specification/0.9.0/",
@@ -252,89 +252,89 @@
       ]
     },
     {
-      "version": "0.9.1-rc.2",
-      "channel": "candidate",
-      "maturity": "release-candidate",
-      "date": "2026-12-20",
-      "html": "https://mcpdesc.org/docs/specification/0.9.1-rc.2/",
-      "full": "https://mcpdesc.org/specification/0.9.1-rc.2/mcpdesc.md",
-      "sha256": "afd7b2229a2e4d74f9cc62fd74111fcdcd003318d70ecc56b67a8990e37b6e15",
-      "canonical": "https://github.com/mcpdesc/mcpdesc-specification/blob/v0.9.1-rc.2/spec/draft/mcp-description.md",
-      "canonicalRaw": "https://raw.githubusercontent.com/mcpdesc/mcpdesc-specification/v0.9.1-rc.2/spec/draft/mcp-description.md",
-      "schema": "https://mcpdesc.org/schema/mcp-description/0.9.1-rc.2.json",
+      "version": "0.9.1",
+      "channel": "stable",
+      "maturity": "stable",
+      "date": "2026-12-25",
+      "html": "https://mcpdesc.org/docs/specification/0.9.1/",
+      "full": "https://mcpdesc.org/specification/0.9.1/mcpdesc.md",
+      "sha256": "2695db22f2dd30a5f182358ced5a03a29e5158e9272d59de039becd619b33cb5",
+      "canonical": "https://github.com/mcpdesc/mcpdesc-specification/blob/v0.9.1/spec/0.9.1/mcp-description.md",
+      "canonicalRaw": "https://raw.githubusercontent.com/mcpdesc/mcpdesc-specification/v0.9.1/spec/0.9.1/mcp-description.md",
+      "schema": "https://mcpdesc.org/schema/mcp-description/0.9.1.json",
       "tracking": "https://github.com/mcpdesc/mcpdesc-specification/issues",
       "sections": [
         {
           "title": "1. Introduction",
-          "url": "https://mcpdesc.org/docs/specification/0.9.1-rc.2/introduction"
+          "url": "https://mcpdesc.org/docs/specification/0.9.1/introduction"
         },
         {
           "title": "2. Terminology",
-          "url": "https://mcpdesc.org/docs/specification/0.9.1-rc.2/terminology"
+          "url": "https://mcpdesc.org/docs/specification/0.9.1/terminology"
         },
         {
           "title": "3. Document Structure",
-          "url": "https://mcpdesc.org/docs/specification/0.9.1-rc.2/document-structure"
+          "url": "https://mcpdesc.org/docs/specification/0.9.1/document-structure"
         },
         {
           "title": "4. Versioning",
-          "url": "https://mcpdesc.org/docs/specification/0.9.1-rc.2/versioning"
+          "url": "https://mcpdesc.org/docs/specification/0.9.1/versioning"
         },
         {
           "title": "5. Info Object",
-          "url": "https://mcpdesc.org/docs/specification/0.9.1-rc.2/info-object"
+          "url": "https://mcpdesc.org/docs/specification/0.9.1/info-object"
         },
         {
           "title": "6. Transports",
-          "url": "https://mcpdesc.org/docs/specification/0.9.1-rc.2/transports"
+          "url": "https://mcpdesc.org/docs/specification/0.9.1/transports"
         },
         {
           "title": "7. Security",
-          "url": "https://mcpdesc.org/docs/specification/0.9.1-rc.2/security"
+          "url": "https://mcpdesc.org/docs/specification/0.9.1/security"
         },
         {
           "title": "8. Capabilities",
-          "url": "https://mcpdesc.org/docs/specification/0.9.1-rc.2/capabilities"
+          "url": "https://mcpdesc.org/docs/specification/0.9.1/capabilities"
         },
         {
           "title": "9. Tools",
-          "url": "https://mcpdesc.org/docs/specification/0.9.1-rc.2/tools"
+          "url": "https://mcpdesc.org/docs/specification/0.9.1/tools"
         },
         {
           "title": "10. Resources and Resource Templates",
-          "url": "https://mcpdesc.org/docs/specification/0.9.1-rc.2/resources"
+          "url": "https://mcpdesc.org/docs/specification/0.9.1/resources"
         },
         {
           "title": "11. Prompts",
-          "url": "https://mcpdesc.org/docs/specification/0.9.1-rc.2/prompts"
+          "url": "https://mcpdesc.org/docs/specification/0.9.1/prompts"
         },
         {
           "title": "12. Elicitation Declarations",
-          "url": "https://mcpdesc.org/docs/specification/0.9.1-rc.2/elicitation"
+          "url": "https://mcpdesc.org/docs/specification/0.9.1/elicitation"
         },
         {
           "title": "13. Tags",
-          "url": "https://mcpdesc.org/docs/specification/0.9.1-rc.2/tags"
+          "url": "https://mcpdesc.org/docs/specification/0.9.1/tags"
         },
         {
           "title": "14. Specification Extensions",
-          "url": "https://mcpdesc.org/docs/specification/0.9.1-rc.2/specification-extensions"
+          "url": "https://mcpdesc.org/docs/specification/0.9.1/specification-extensions"
         },
         {
           "title": "15. Serialization",
-          "url": "https://mcpdesc.org/docs/specification/0.9.1-rc.2/serialization"
+          "url": "https://mcpdesc.org/docs/specification/0.9.1/serialization"
         },
         {
           "title": "16. Conformance",
-          "url": "https://mcpdesc.org/docs/specification/0.9.1-rc.2/conformance"
+          "url": "https://mcpdesc.org/docs/specification/0.9.1/conformance"
         },
         {
           "title": "17. Reusable Components and Local References",
-          "url": "https://mcpdesc.org/docs/specification/0.9.1-rc.2/components"
+          "url": "https://mcpdesc.org/docs/specification/0.9.1/components"
         },
         {
           "title": "18. Document-oriented Serialization Ordering",
-          "url": "https://mcpdesc.org/docs/specification/0.9.1-rc.2/document-ordering"
+          "url": "https://mcpdesc.org/docs/specification/0.9.1/document-ordering"
         }
       ]
     }
