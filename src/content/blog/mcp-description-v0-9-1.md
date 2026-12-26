@@ -1,14 +1,14 @@
 ---
-title: 'MCP Description 0.9.1: From gateway feedback to clearer descriptions'
-description: 'MCP Description 0.9.1 turns gateway feedback into clearer descriptions and more traceable validation rules.'
+title: 'MCP Description 0.9.1: Clearer root-list semantics'
+description: 'MCP Description 0.9.1 clarifies root-list semantics for observed and complete server surfaces in MCP Description documents.'
 date: 2026-12-26
 author: Stève Sfartz
 draft: false
 ---
 
-**MCP Description 0.9.1 is now stable.** What began as a small interoperability fix became a closer examination of what a description says—and does not say—about an MCP server.
+**MCP Description 0.9.1 is now stable, with clearer root-list semantics for observed and complete server surfaces.** What began as a small interoperability fix became a closer examination of what a description says—and does not say—about an MCP server.
 
-The release grew out of testing and conversations at API Days Paris, where the participants shared a growing need for governance and contract-driven workflows around MCP gateways. Teams need a dependable way to describe the MCP surface they intend to expose at design time, compare it with what they observe, and understand how that surface changes across a server's lifecycle.
+The release grew out of testing and conversations at API Days Paris, where the participants shared a growing need for governance and description-driven workflows around MCP gateways. Teams need a dependable way to describe the MCP surface they intend to expose at design time, compare it with what they observe, and understand how that surface changes across a server's lifecycle.
 
 ## A small gap with a bigger question behind it
 
@@ -32,7 +32,11 @@ This distinction lets a document describe some parts of a server's surface witho
 
 A present list is an author's assertion, not proof of current server behavior or authorization. An omitted root list makes no assertion about that list: for example, discovery may have failed or been incomplete. It should not be mistaken for an empty list.
 
-The discussion in [mcpdesc/mcpdesc-specification#126](https://github.com/mcpdesc/mcpdesc-specification/issues/126) traces the reasoning behind these root list assertions. A related discussion in [mcpdesc/mcpdesc-specification#130](https://github.com/mcpdesc/mcpdesc-specification/issues/130) explores how context affects conclusions about changes between descriptions. The [0.9.0-to-0.9.1 migration guide](/docs/specification/0.9.1/guides/migration-0.9-to-0.9.1#primitive-list-assertions) explains how to interpret the lists in 0.9.1 documents.
+The discussion in [mcpdesc/mcpdesc-specification#126](https://github.com/mcpdesc/mcpdesc-specification/issues/126) traces the reasoning behind these root list assertions. 
+
+A related discussion in [mcpdesc/mcpdesc-specification#130](https://github.com/mcpdesc/mcpdesc-specification/issues/130) explores how context affects conclusions about changes between descriptions. 
+
+The [0.9.0-to-0.9.1 migration guide](/docs/specification/0.9.1/guides/migration-0.9-to-0.9.1#primitive-list-assertions) explains how to interpret the lists in 0.9.1 documents.
 
 ## Elicitation needed its own answer
 
@@ -50,7 +54,10 @@ The additional work took another week. The [0.9.1 rules changelog](/docs/rules/0
 
 ## Updated tools
 
-The **core** and **validator** libraries, the **mcpcontract** CLI, the **mcpdesc Editor** component, and the hosted [Live Editor](https://editor.mcpdesc.org/) have been updated to support MCP Description 0.9.1. The **mcpmock** CLI has also been updated from 0.8.0 to 0.9.1 format support.
+The **core** and **validator** libraries, the **mcpdesc Editor** component, and the hosted [Live Editor](https://editor.mcpdesc.org/) support MCP Description 0.9.1.
+
+- [`mcpcontract` CLI 2.4.0](https://www.npmjs.com/package/@cisco_open/mcptoolkit-contract/v/2.4.0) supports MCP Description 0.9.1.
+- [`mcpmock` CLI 2.0.0](https://www.npmjs.com/package/@cisco_open/mcptoolkit-mock/v/2.0.0) has been updated from 0.8.0 to 0.9.1 format support. Its MCP protocol runtime support remains on legacy protocol versions up to `2025-11-25`; support for modern `2026` protocol revisions is not yet available.
 
 There are other improvements, including new discovery and reporting features for the `mcpcontract dump` command to help agents troubleshoot when observing live servers.
 
