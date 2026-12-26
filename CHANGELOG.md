@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.7.1] - 2026-12-26
+
+### Added
+
+- **MCP Description 0.9.1 announcement.** Published a blog post about the release,
+  gateway feedback, and validation rule history, and featured it on the homepage.
+
 ## [1.7.0] - 2026-12-25
 
 ### Added
